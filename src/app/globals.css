@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdfbf7; /* Creamy White */
+  --foreground: #2d2a2e; /* Dark Charcoal */
+
+  --primary: #e8b4b8; /* Soft Pink */
+  --primary-foreground: #2d2a2e;
+
+  --secondary: #a3c4bc; /* Soft Sage/Mint */
+  --secondary-foreground: #2d2a2e;
+
+  --accent: #d4a373; /* Warm Gold/Biscuit */
+  --accent-foreground: #ffffff;
+
+  --muted: #f3efe9;
+  --muted-foreground: #787579;
+
+  --border: #e6e2de;
+  --input: #e6e2de;
+  --ring: #e8b4b8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+   /* Dark mode (optional, keeping it soft) */
+    --background: #2d2a2e;
+    --foreground: #fdfbf7;
+
+    --primary: #d68c93;
+    --primary-foreground: #2d2a2e;
+
+    --secondary: #7e9f97;
+    --secondary-foreground: #ffffff;
+
+    --accent: #c08552;
+    --accent-foreground: #ffffff;
+
+    --muted: #3e3b3f;
+    --muted-foreground: #a6a3a7;
+
+    --border: #3e3b3f;
+    --input: #3e3b3f;
+    --ring: #d68c93;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
