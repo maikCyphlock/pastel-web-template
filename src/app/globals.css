@@ -1,24 +1,46 @@
+/* ========================================
+   Style: Retro Pop (Rollin' Inspired)
+   ======================================== */
+
 @import "tailwindcss";
 
 :root {
-  --background: #fdfbf7; /* Creamy White */
-  --foreground: #2d2a2e; /* Dark Charcoal */
+  /* Palette: Cream, Chocolate, Pop Yellow */
+  --background: #5a5653;
+  /* Creamy Vanilla */
+  --foreground: #3E2723;
+  /* Dark Chocolate */
 
-  --primary: #e8b4b8; /* Soft Pink */
-  --primary-foreground: #2d2a2e;
+  --primary: #FACC15;
+  /* Vibrant Pop Yellow */
+  --primary-foreground: #3E2723;
 
-  --secondary: #a3c4bc; /* Soft Sage/Mint */
-  --secondary-foreground: #2d2a2e;
+  --secondary: #FB923C;
+  /* Orange Pop */
+  --secondary-foreground: #4b3f35;
 
-  --accent: #d4a373; /* Warm Gold/Biscuit */
-  --accent-foreground: #ffffff;
+  --accent: #A855F7;
+  /* Purple Pop */
+  --accent-foreground: #bb5656;
 
-  --muted: #f3efe9;
-  --muted-foreground: #787579;
+  /* UI Tokens */
+  --muted: #F8E8DC;
+  /* Darker Cream */
+  --muted-foreground: #795548;
+  /* Milk Chocolate */
 
-  --border: #e6e2de;
-  --input: #e6e2de;
-  --ring: #e8b4b8;
+  --border: #3E2723;
+  /* Dark Chocolate Border */
+  --input: #FFF5ED;
+  --ring: #FACC15;
+
+  /* Specifi Retro Tokens */
+  --radius-xl: 2rem;
+  /* Very rounded */
+  --border-width: 3px;
+  /* Thick borders */
+  --shadow-hard: 4px 4px 0px #3E2723;
+  /* Retro hard shadow */
 }
 
 @theme inline {
@@ -36,56 +58,175 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --shadow-retro: var(--shadow-hard);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-   /* Dark mode (optional, keeping it soft) */
-    --background: #2d2a2e;
-    --foreground: #fdfbf7;
-
-    --primary: #d68c93;
-    --primary-foreground: #2d2a2e;
-
-    --secondary: #7e9f97;
-    --secondary-foreground: #ffffff;
-
-    --accent: #c08552;
-    --accent-foreground: #ffffff;
-
-    --muted: #3e3b3f;
-    --muted-foreground: #a6a3a7;
-
-    --border: #3e3b3f;
-    --input: #3e3b3f;
-    --ring: #d68c93;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  /* Bolder by default for retro feel */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar for webkit */
+/* Retro Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--muted);
+  background: var(--background);
+  border-left: 3px solid var(--foreground);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--secondary);
-  border-radius: 4px;
+  background: var(--primary);
+  border: 3px solid var(--foreground);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
+  background: var(--secondary);
+}
+
+/* ========================================
+   Premium Animations - Opulencia Artesanal
+   ======================================== */
+
+/* Shimmer effect for luxury loaders */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Float animation for badges */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Enhanced fade-in */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade-in with scale (premium entrance) */
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scale in animation */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide in from right (for mobile menu) */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Bounce (subtle, for cart additions) */
+@keyframes bounce-subtle {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Animation utility classes */
+.animate-fade-in {
+  animation: fade-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg,
+      #E8E4E1 0%,
+      #F5F1EE 50%,
+      #E8E4E1 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(212, 175, 55, 0.3);
+  color: var(--foreground);
+}
+
+::-moz-selection {
+  background-color: rgba(212, 175, 55, 0.3);
+  color: var(--foreground);
 }
